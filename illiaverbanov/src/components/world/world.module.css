@@ -1,12 +1,18 @@
+/*
+ * The dark room. The canvas is hung, mounted and lit; it is the only saturated
+ * thing on the page. Everything else recedes into the wall.
+ */
 .world {
   position: fixed;
   inset: 0;
   height: 100dvh;
   width: 100vw;
-  background: var(--c-bg);
+  background: var(--surface);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .viewport {
@@ -16,61 +22,170 @@
   position: relative;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: clamp(16px, 3vw, 40px);
   container-type: size;
+}
+
+/*
+ * The work lights the whole wall, not just its own edge. On a tall phone the
+ * 16:9 world letterboxes hard, and this is what keeps the space around it
+ * reading as a lit room instead of a void.
+ */
+.viewport::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, var(--glow) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.mount {
+  --plate-h: 62px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* The light the artwork throws back onto the wall. */
+.mount::before {
+  content: '';
+  position: absolute;
+  inset: -18% -14% 6%;
+  background: radial-gradient(ellipse at 50% 42%, var(--glow) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  padding: 10px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--rule-strong);
+  box-shadow:
+    0 2px 1px oklch(1 0 0 / 0.06) inset,
+    0 30px 70px -30px oklch(0 0 0 / 0.9);
 }
 
 .canvas {
   display: block;
-  width: min(100cqw, 100cqh * var(--view-w) / var(--view-h));
-  height: min(100cqh, 100cqw * var(--view-h) / var(--view-w));
+  position: relative;
+  z-index: var(--z-canvas);
+  width: min(
+    100cqw - 20px,
+    (100cqh - var(--plate-h) - 20px) * var(--view-w) / var(--view-h)
+  );
+  height: min(
+    100cqh - var(--plate-h) - 20px,
+    (100cqw - 20px) * var(--view-h) / var(--view-w)
+  );
   aspect-ratio: var(--view-w) / var(--view-h);
-  image-rendering: pixelated;
-  background: var(--c-bg-dark);
-  border: 4px solid var(--c-border);
-  box-shadow: 0 0 0 4px var(--c-bg-dark), 0 0 32px rgba(144, 103, 198, 0.35);
+  background: var(--surface-sunken);
   outline: none;
   touch-action: none;
   cursor: pointer;
 }
 
-.hint {
+/* Scanlines: a property of the screen, scoped inside the bezel. */
+.screenFx {
   position: absolute;
-  right: 10px;
-  bottom: 6px;
-  font-family: var(--font-display);
-  font-size: 8px;
-  letter-spacing: 1px;
-  color: var(--c-secondary);
-  opacity: 0.6;
+  inset: 10px;
+  z-index: var(--z-screen-fx);
+  background: repeating-linear-gradient(
+    to bottom,
+    oklch(0 0 0 / 0) 0,
+    oklch(0 0 0 / 0) 2px,
+    oklch(0 0 0 / 0.16) 3px,
+    oklch(0 0 0 / 0) 4px
+  );
+  mix-blend-mode: multiply;
   pointer-events: none;
-  z-index: 5;
-  max-width: 60%;
-  text-align: right;
 }
 
-.hintTouch { display: none; }
+@media (prefers-contrast: more) {
+  .screenFx {
+    display: none;
+  }
+}
+
+/* The wall plate under the work. */
+.plate {
+  position: relative;
+  z-index: var(--z-caption);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  max-width: 100%;
+}
+
+.plateCaption {
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.plateHint,
+.plateHintTouch {
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+}
+
+.plateHintTouch {
+  display: none;
+}
 
 @media (max-width: 720px), (pointer: coarse) {
-  .hint { display: none; }
-  .hintTouch {
-    display: block;
-    position: absolute;
-    left: 10px;
-    bottom: 6px;
-    font-family: var(--font-display);
-    font-size: 8px;
-    letter-spacing: 1px;
-    color: var(--c-secondary);
-    opacity: 0.6;
-    pointer-events: none;
-    z-index: 5;
-    max-width: 60%;
-    text-align: left;
+  .plateHint {
+    display: none;
   }
-  .viewport { padding: 4px; }
+
+  .plateHintTouch {
+    display: block;
+  }
+}
+
+@media (max-width: 720px) {
+  .mount {
+    --plate-h: 52px;
+    gap: 12px;
+  }
+
+  .frame {
+    padding: 6px;
+  }
+
   .canvas {
-    border-width: 3px;
-    box-shadow: 0 0 0 3px var(--c-bg-dark), 0 0 16px rgba(144, 103, 198, 0.3);
+    width: min(
+      100cqw - 12px,
+      (100cqh - var(--plate-h) - 12px) * var(--view-w) / var(--view-h)
+    );
+    height: min(
+      100cqh - var(--plate-h) - 12px,
+      (100cqw - 12px) * var(--view-h) / var(--view-w)
+    );
+  }
+
+  .screenFx {
+    inset: 6px;
+  }
+}
+
+@media (max-height: 480px) {
+  .mount {
+    --plate-h: 34px;
+    gap: 8px;
+  }
+
+  .plateHint,
+  .plateHintTouch {
+    font-size: var(--text-xs);
   }
 }

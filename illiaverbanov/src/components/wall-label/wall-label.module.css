@@ -1,0 +1,90 @@
+/*
+ * A wall label: the printed card mounted beside a hung work.
+ * Caption line → title → hairline rule → body. No frame competing with the art.
+ */
+.label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 18px 18px;
+  background: var(--surface-raised);
+  border: 1px solid var(--rule);
+  box-shadow: 0 24px 60px -20px oklch(0 0 0 / 0.7);
+  outline: none;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: -6px -4px 0 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--ink-faint);
+  transition:
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+}
+
+.close:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+
+.closeGlyph {
+  width: 15px;
+  height: 15px;
+}
+
+@media (min-width: 640px) {
+  .label {
+    padding: 28px 30px 26px;
+  }
+
+  .head {
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+
+  .title {
+    font-size: var(--text-2xl);
+  }
+}

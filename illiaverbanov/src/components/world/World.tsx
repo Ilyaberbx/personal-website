@@ -31,50 +31,59 @@ export function World({ onSwitchView }: Props) {
   const npcFocus = focus?.kind === 'npc' ? NPCS[focus.id] : null
   const sculptureFocus = focus?.kind === 'sculpture' ? focus : null
   const focusedProject = sculptureFocus
-    ? projects.find((p) => p.id === sculptureFocus.projectId) ?? null
+    ? (projects.find((p) => p.id === sculptureFocus.projectId) ?? null)
     : null
   const isStationModal = modal?.kind === 'station'
   const isNpcModal = modal?.kind === 'npc'
   const isProjectModal = modal?.kind === 'project'
 
   return (
-    <div className={`${styles.world} scanlines`}>
+    <div className={styles.world}>
       <HUD onSwitchView={onSwitchView} />
 
       <div className={styles.viewport}>
-        <canvas
-          ref={canvasRef}
-          width={VIEW_W}
-          height={VIEW_H}
-          className={styles.canvas}
-          style={VIEW_CSS_VARS}
-          aria-label={UI_COPY.world.canvasAria}
-          tabIndex={0}
-          {...pointerHandlers}
-        />
+        <div className={styles.mount} style={VIEW_CSS_VARS}>
+          <div className={styles.frame}>
+            <canvas
+              ref={canvasRef}
+              width={VIEW_W}
+              height={VIEW_H}
+              className={styles.canvas}
+              aria-label={UI_COPY.world.canvasAria}
+              tabIndex={0}
+              {...pointerHandlers}
+            />
 
-        {!modal && stationFocus && (
-          <DialogBox label={stationFocus.label} hint={stationFocus.hint} variant="station" />
-        )}
-        {!modal && doorFocus && (
-          <DialogBox label={doorFocus.label} hint={doorFocus.hint} variant="station" />
-        )}
-        {!modal && npcFocus && (
-          <DialogBox label={npcFocus.name} hint={npcFocus.hint} variant="npc" />
-        )}
-        {!modal && focusedProject && (
-          <DialogBox
-            label={`${SCULPTURE_LABEL_PREFIX}${focusedProject.name}`}
-            hint={SCULPTURE_HINT_TEXT}
-            variant="station"
-          />
-        )}
+            {/* Scanlines belong to the screen, not to the room. */}
+            <span className={styles.screenFx} aria-hidden="true" />
 
-        <div className={styles.hint} aria-hidden={!!modal}>
-          {UI_COPY.world.hintDesktop}
-        </div>
-        <div className={styles.hintTouch} aria-hidden={!!modal}>
-          {UI_COPY.world.hintTouch}
+            {!modal && stationFocus && (
+              <DialogBox
+                label={stationFocus.label}
+                hint={stationFocus.hint}
+                variant="station"
+              />
+            )}
+            {!modal && doorFocus && (
+              <DialogBox label={doorFocus.label} hint={doorFocus.hint} variant="station" />
+            )}
+            {!modal && npcFocus && (
+              <DialogBox label={npcFocus.name} hint={npcFocus.hint} variant="npc" />
+            )}
+            {!modal && focusedProject && (
+              <DialogBox
+                label={`${SCULPTURE_LABEL_PREFIX}${focusedProject.name}`}
+                hint={SCULPTURE_HINT_TEXT}
+                variant="station"
+              />
+            )}
+          </div>
+
+          <div className={styles.plate} aria-hidden={!!modal}>
+            <p className={styles.plateCaption}>{UI_COPY.world.plate.caption}</p>
+            <p className={styles.plateHint}>{UI_COPY.world.hintDesktop}</p>
+            <p className={styles.plateHintTouch}>{UI_COPY.world.hintTouch}</p>
+          </div>
         </div>
       </div>
 
@@ -98,7 +107,12 @@ function StationModalForId({ id, onClose }: StationModalForIdProps) {
   const station = STATIONS[id]
   const Panel = station.Panel
   return (
-    <StationModal title={station.modalTitle} stationId={id} onClose={onClose}>
+    <StationModal
+      title={station.modalTitle}
+      caption={station.label}
+      stationId={id}
+      onClose={onClose}
+    >
       <Panel />
     </StationModal>
   )

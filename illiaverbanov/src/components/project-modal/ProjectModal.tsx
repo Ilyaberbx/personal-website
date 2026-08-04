@@ -1,8 +1,13 @@
 import { getVoxelModelForFocus } from '../../game/voxel/voxel-registry'
-import { PixelWindow } from '../shared/PixelWindow'
 import { VoxelHero } from '../shared/voxel-hero/VoxelHero'
+import { WallLabel } from '../wall-label'
 import shell from '../station-modal/station-modal.module.css'
-import { PROJECT_MODAL_WIDTH, CONTRIBUTIONS_TITLE } from './project-modal.constants'
+import {
+  PROJECT_MODAL_WIDTH,
+  CONTRIBUTIONS_TITLE,
+  WING_BY_DOMAIN,
+  FALLBACK_CAPTION,
+} from './project-modal.constants'
 import { useProjectModal } from './use-project-modal'
 import type { ProjectModalProps } from './project-modal.types'
 import styles from './project-modal.module.css'
@@ -11,31 +16,32 @@ export function ProjectModal({ projectId, onClose }: ProjectModalProps) {
   const { project } = useProjectModal(projectId)
   const voxelModel = getVoxelModelForFocus({ kind: 'sculpture', projectId })
   const title = project?.name ?? 'Project'
+  const caption = project ? WING_BY_DOMAIN[project.domain] : FALLBACK_CAPTION
 
   return (
     <div className={shell.backdrop} onClick={onClose}>
       <div className={shell.stop} onClick={(e) => e.stopPropagation()}>
-        <PixelWindow title={title} onClose={onClose} width={PROJECT_MODAL_WIDTH}>
+        <WallLabel
+          title={title}
+          caption={caption}
+          onClose={onClose}
+          width={PROJECT_MODAL_WIDTH}
+        >
           <div className={shell.body}>
             {voxelModel && <VoxelHero model={voxelModel} />}
             {!project && <p className={styles.empty}>Project not found.</p>}
             {project && (
               <>
-                <header className={styles.head}>
-                  <h3 className={styles.name}>{project.name}</h3>
-                  <p className={styles.tagline}>{project.tagline}</p>
-                </header>
+                <p className={styles.tagline}>{project.tagline}</p>
 
-                <div className={styles.meta}>
-                  <span>
-                    <span className={styles.metaLabel}>Role:</span>
-                    {project.role}
-                  </span>
-                </div>
+                <p className={styles.meta}>
+                  <span className={styles.metaLabel}>Role</span>
+                  {project.role}
+                </p>
 
                 <p>{project.pitch}</p>
 
-                <h4>{CONTRIBUTIONS_TITLE}</h4>
+                <h3>{CONTRIBUTIONS_TITLE}</h3>
                 <ul>
                   {project.contributions.map((c, i) => (
                     <li key={i}>{c}</li>
@@ -63,7 +69,7 @@ export function ProjectModal({ projectId, onClose }: ProjectModalProps) {
               </>
             )}
           </div>
-        </PixelWindow>
+        </WallLabel>
       </div>
     </div>
   )

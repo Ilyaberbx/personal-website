@@ -1,8 +1,8 @@
 import { UI_COPY } from '../../data'
 import type { NpcId } from '../../data/types'
 import { getVoxelModelForFocus } from '../../game/voxel/voxel-registry'
-import { PixelWindow } from '../shared/PixelWindow'
 import { VoxelHero } from '../shared/voxel-hero/VoxelHero'
+import { WallLabel } from '../wall-label'
 import { BardPortrait } from './BardPortrait'
 import { useNpcModal } from './use-npc-modal'
 import { NPC_MODAL_WIDTH } from './npc-modal.constants'
@@ -18,7 +18,12 @@ export function NpcModal({ npcId, onClose }: Props) {
   return (
     <div className={styles.backdrop} onClick={onClose}>
       <div className={styles.stop} onClick={(e) => e.stopPropagation()}>
-        <PixelWindow title={npcName} onClose={onClose} width={NPC_MODAL_WIDTH}>
+        <WallLabel
+          title={npcName}
+          caption={UI_COPY.npc.caption}
+          onClose={onClose}
+          width={NPC_MODAL_WIDTH}
+        >
           <div className={styles.body}>
             {voxelModel && (
               <div className={styles.hero}>
@@ -31,7 +36,9 @@ export function NpcModal({ npcId, onClose }: Props) {
             <div className={styles.text}>
               {lines.slice(0, step + 1).map((line, i) => {
                 const isActive = i === step
-                const className = isActive ? `${styles.line} ${styles.lineActive}` : styles.line
+                const className = isActive
+                  ? `${styles.line} ${styles.lineActive}`
+                  : styles.line
                 return (
                   <p key={i} className={className}>
                     {line}
@@ -43,7 +50,7 @@ export function NpcModal({ npcId, onClose }: Props) {
               </button>
             </div>
           </div>
-        </PixelWindow>
+        </WallLabel>
       </div>
     </div>
   )

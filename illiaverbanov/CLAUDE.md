@@ -52,7 +52,10 @@ npm run preview   # serve the production build locally
 
 ## Project Constraints
 
-- **Locked palette + no asset files.** The pixel palette in `src/game/palette.ts` is fixed. Don't add new colors, images, audio files, or fonts without an explicit ask — sprites are generated procedurally where possible.
+- **Pixel art lives inside the frame; the interface never imitates it.** The canvas world, the voxel sculptures, and the `PixelArt`/`Avatar` sprites are the artwork. Everything around them — type, frames, shadows, motion — is a gallery presenting that artwork. No pixel typefaces, no chunky offset "pressed" frames, no `steps()` easing, no page-wide scanlines. (Scanlines are scoped inside the canvas bezel, because a screen has them and a room does not.)
+- **Two rooms, one token vocabulary.** `src/index.css` declares the UI palette twice in OKLCH: `:root` is the dark room (intro + world), `.paper` is the catalogue (`PlainView`). Both define the same token names — `--surface`, `--ink`, `--ink-muted`, `--ink-faint`, `--rule`, `--signal` — so components are written once. Never hardcode a colour in a component; add or adjust a token.
+- **Locked game palette + no asset files.** The pixel palette in `src/game/palette.ts` is fixed and is separate from the UI tokens above. Sprite colours must be read from `PAL`/`SHADE`, never from CSS variables. Don't add new game colors, images, or audio files without an explicit ask — sprites are generated procedurally where possible.
+- **Fonts.** Chivo (display + reading) and Martian Mono (the *system voice* only: captions, keycaps, readouts, tags). Loaded in `index.html`. Don't add a third face without an explicit ask, and never set body copy in the mono.
 - **Mobile-first.** Every UI feature is designed mobile-first. Mobile is part of "done", not polish — touch input (see `TouchPad.tsx`) and small-viewport layouts must work before a feature is considered finished.
 - **Canvas is imperative.** `src/game/` is plain TypeScript modules with module-level state. It does not follow React patterns and is carved out from `frontend-architecture.md`.
 

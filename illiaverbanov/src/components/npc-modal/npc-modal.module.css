@@ -2,16 +2,18 @@
   position: fixed;
   inset: 0;
   height: 100dvh;
-  background: rgba(14, 10, 29, 0.78);
-  z-index: 100;
+  background: var(--backdrop);
+  backdrop-filter: blur(6px) saturate(0.7);
+  -webkit-backdrop-filter: blur(6px) saturate(0.7);
+  z-index: var(--z-modal);
   display: grid;
   place-items: center;
-  padding: 8px 4px;
+  padding: 12px;
   overflow: hidden;
 }
 
 .stop {
-  max-height: calc(100dvh - 16px);
+  max-height: calc(100dvh - 24px);
   max-width: 100%;
   min-width: 0;
   display: flex;
@@ -22,15 +24,14 @@
 .body {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 18px;
   align-items: start;
-  font-family: var(--font-body);
-  font-size: 16px;
-  color: var(--c-text);
-  max-height: calc(100dvh - 80px);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--ink-muted);
+  max-height: calc(100dvh - 190px);
   overflow-y: auto;
   overflow-x: hidden;
-  word-wrap: break-word;
   overflow-wrap: anywhere;
 }
 
@@ -38,61 +39,85 @@
   grid-column: 1 / -1;
 }
 
+/* The portrait is pixel art — it gets a mount, not a costume frame. */
 .portrait {
   justify-self: center;
-  padding: 6px;
-  background: var(--c-bg-dark);
-  border: 3px solid var(--c-primary-dark);
+  padding: 10px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--rule);
 }
 
 @media (min-width: 640px) {
-  .backdrop { padding: 28px 16px; }
-  .stop { max-height: calc(100dvh - 56px); }
-  .body {
-    grid-template-columns: 96px 1fr;
-    gap: 16px;
-    font-size: 19px;
-    max-height: calc(100dvh - 140px);
+  .backdrop {
+    padding: 32px 20px;
   }
-  .portrait { justify-self: start; }
+
+  .stop {
+    max-height: calc(100dvh - 64px);
+  }
+
+  .body {
+    grid-template-columns: 104px 1fr;
+    gap: 22px;
+    max-height: calc(100dvh - 250px);
+  }
+
+  .portrait {
+    justify-self: start;
+  }
 }
 
 .text {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 14px;
+  min-width: 0;
 }
 
+/* Spoken lines: earlier ones recede, the current one is in full ink. */
 .line {
   margin: 0;
-  padding: 6px 8px;
-  background: rgba(22, 19, 42, 0.5);
-  border-left: 4px solid var(--c-primary-dark);
-  color: var(--c-border);
+  max-width: 62ch;
+  color: var(--ink-faint);
+  transition: color var(--dur) var(--ease-out);
 }
 
 .lineActive {
-  color: var(--c-text);
-  border-left-color: var(--c-primary);
-  background: rgba(22, 19, 42, 0.85);
-  animation: typewriter 220ms steps(8) both;
+  color: var(--ink);
+  animation: speak var(--dur-slow) var(--ease-out) both;
 }
 
-@keyframes typewriter {
-  from { transform: translateY(4px); opacity: 0; }
-  to   { transform: translateY(0);   opacity: 1; }
+@keyframes speak {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .next {
-  align-self: flex-end;
-  margin-top: 8px;
-  padding: 8px 14px;
-  background: var(--c-primary-dark);
-  border: 3px solid var(--c-border);
-  color: var(--c-text);
-  font-family: var(--font-display);
-  font-size: 10px;
-  letter-spacing: 1px;
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 11px 18px;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
 }
 
-.next:hover { background: var(--c-primary); }
+.next:hover {
+  border-color: var(--signal);
+  background: color-mix(in oklab, var(--signal) 14%, transparent);
+}

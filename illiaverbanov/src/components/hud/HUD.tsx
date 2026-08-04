@@ -10,20 +10,12 @@ export function HUD({ onSwitchView }: Props) {
   const { name, title } = useHud()
 
   return (
-    <div className={styles.hud}>
-      <div className={styles.left}>
-        <div className={`${styles.row}`}>
-          <span className={styles.label}>Adventurer</span>
-          <span className={`${styles.value} ${styles.valueName}`}>{name}</span>
-        </div>
-        <div className={`${styles.row} ${styles.rowClass}`}>
-          <span className={styles.label}>Class</span>
-          <span className={`${styles.value} ${styles.valueClass}`}>{title}</span>
-        </div>
+    <header className={styles.hud}>
+      <div className={styles.identity}>
+        <p className={styles.name}>{name}</p>
+        <p className={styles.title}>{title}</p>
       </div>
-      <div className={styles.toggle}>
-        <ViewToggle target="plain" onClick={onSwitchView} />
-      </div>
-    </div>
+      <ViewToggle target="plain" onClick={onSwitchView} />
+    </header>
   )
 }

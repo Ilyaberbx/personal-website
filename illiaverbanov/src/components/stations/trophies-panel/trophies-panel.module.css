@@ -1,41 +1,53 @@
+/* Figures first — the number is the point, the trophy sprite is the seal. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
-  gap: 10px;
-  margin-top: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 0 40px;
+  margin-top: 20px;
 }
 
 .trophy {
-  background: var(--c-bg-dark);
-  border: 3px solid var(--c-primary-dark);
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'icon metric'
+    'icon title'
+    '.    context';
+  column-gap: 14px;
+  row-gap: 2px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
 }
 
 .icon {
-  align-self: flex-start;
-  margin-bottom: 4px;
+  grid-area: icon;
+  align-self: start;
+  margin-top: 2px;
 }
 
 .metric {
-  font-family: var(--font-display);
-  font-size: 16px;
-  color: var(--c-primary);
-  letter-spacing: 1px;
+  grid-area: metric;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1;
+  color: var(--ink);
 }
 
 .title {
-  font-family: var(--font-display);
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: var(--c-text);
+  grid-area: title;
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
+  color: var(--signal);
+  margin-top: 6px;
 }
 
 .context {
-  color: var(--c-border);
-  font-size: 17px;
+  grid-area: context;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  margin-top: 6px;
 }

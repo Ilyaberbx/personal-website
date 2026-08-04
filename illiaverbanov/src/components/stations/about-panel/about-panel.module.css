@@ -1,36 +1,44 @@
+/* The abstract: set larger than body, no stripe, no box. */
 .lead {
-  padding: 12px 14px;
-  background: var(--c-bg-dark);
-  border-left: 4px solid var(--c-primary);
-  margin: 4px 0 12px;
+  margin: 0 0 24px;
+  max-width: 66ch;
+  font-size: var(--text-lg);
+  line-height: 1.55;
+  color: var(--ink);
 }
 
+/* A definition list in two columns, separated by rules. */
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px 16px;
+  gap: 0 40px;
 }
 
 @media (max-width: 540px) {
-  .grid { grid-template-columns: 1fr; }
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  padding: 6px 8px;
-  background: rgba(22, 19, 42, 0.55);
-  border-bottom: 2px solid var(--c-primary-dark);
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
 }
 
 .fieldKey {
-  font-family: var(--font-display);
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: var(--c-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
+  color: var(--ink-faint);
 }
 
 .fieldValue {
-  color: var(--c-text);
+  font-size: var(--text-base);
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
