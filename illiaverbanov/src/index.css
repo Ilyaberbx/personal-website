@@ -1,50 +1,142 @@
+/*
+ * Two rooms, one token vocabulary.
+ *
+ * The pixel art lives inside the frame — the canvas world, the voxel sculptures,
+ * the PixelArt sprites. Everything outside the frame is the gallery that presents
+ * it, and never imitates it: no pixel typefaces, no chunky offset frames, no
+ * step-quantised motion.
+ *
+ * :root      → the dark room. A black-box media space; the artwork is the only lit thing.
+ * .paper     → the catalogue. The printed publication that accompanies the show.
+ *
+ * Both rooms declare the same token names, so components are written once.
+ */
+
 :root {
-  --c-bg: #242038;
-  --c-primary: #9067C6;
-  --c-secondary: #8D86C9;
-  --c-border: #CAC4CE;
-  --c-text: #F7ECE1;
+  /* Dark room — neutral walls tinted a touch toward the artwork's violet. */
+  --surface: oklch(0.155 0.012 300);
+  --surface-raised: oklch(0.205 0.014 300);
+  --surface-sunken: oklch(0.115 0.01 300);
 
-  --c-bg-dark: #16132a;
-  --c-primary-dark: #5d3f93;
-  --c-shadow: rgba(0, 0, 0, 0.55);
+  --ink: oklch(0.96 0.006 300);
+  --ink-muted: oklch(0.755 0.014 300);
+  --ink-faint: oklch(0.615 0.016 300);
 
-  --font-display: 'Press Start 2P', system-ui, monospace;
-  --font-body: 'VT323', ui-monospace, 'Courier New', monospace;
+  --rule: oklch(0.315 0.014 300);
+  --rule-strong: oklch(0.44 0.016 300);
 
-  font-family: var(--font-body);
-  color: var(--c-text);
+  /* The artwork's own violet, lifted until it passes as text on this wall. */
+  --signal: oklch(0.72 0.145 295);
+  --signal-dim: oklch(0.52 0.12 295);
+  --glow: oklch(0.62 0.16 295 / 0.3);
+
+  --backdrop: oklch(0.1 0.01 300 / 0.88);
+
+  --font-sans: 'Chivo', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Martian Mono', ui-monospace, 'SFMono-Regular', 'Courier New', monospace;
+
+  /* Modular scale, 1.25. Display capped well below a shout. */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.25rem;
+  --text-display: clamp(2.5rem, 7vw, 4.5rem);
+
+  /* The system voice: mono, small, tracked. Captions, keycaps, readouts. */
+  --caption-size: var(--text-2xs);
+  --caption-tracking: 0.14em;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur: 220ms;
+  --dur-slow: 320ms;
+
+  --radius-control: 3px;
+
+  /* Semantic stack. Nothing in this codebase may use a bare number. */
+  --z-canvas: 1;
+  --z-screen-fx: 2;
+  --z-hud: 10;
+  --z-caption: 20;
+  --z-dialog: 30;
+  --z-backdrop: 40;
+  --z-modal: 50;
+
+  font-family: var(--font-sans);
+  color: var(--ink);
   color-scheme: dark;
-  -webkit-font-smoothing: none;
-  -moz-osx-font-smoothing: none;
-  font-smooth: never;
-  text-rendering: geometricPrecision;
 }
 
-*, *::before, *::after {
+/* The catalogue. A cool paper tinted toward the artwork — deliberately not cream. */
+.paper {
+  --surface: oklch(0.968 0.005 300);
+  --surface-raised: oklch(0.995 0.002 300);
+  --surface-sunken: oklch(0.935 0.006 300);
+
+  --ink: oklch(0.215 0.016 300);
+  --ink-muted: oklch(0.455 0.016 300);
+  --ink-faint: oklch(0.505 0.016 300);
+
+  --rule: oklch(0.875 0.008 300);
+  --rule-strong: oklch(0.76 0.01 300);
+
+  --signal: oklch(0.475 0.17 295);
+  --signal-dim: oklch(0.62 0.14 295);
+  --glow: oklch(0.62 0.16 295 / 0.12);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body, #root {
+html,
+body,
+#root {
   margin: 0;
   padding: 0;
   height: 100%;
   width: 100%;
-  background: var(--c-bg);
+  background: var(--surface);
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: none;
 }
 
 body {
-  font-size: 20px;
-  line-height: 1.4;
-  user-select: none;
-  -webkit-user-select: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
 }
 
 button {
-  font-family: inherit;
+  font: inherit;
   color: inherit;
   border: none;
   background: none;
@@ -53,201 +145,137 @@ button {
 }
 
 a {
-  color: var(--c-text);
+  color: var(--signal);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--c-primary);
+  color: var(--ink);
 }
 
-canvas, img {
+/*
+ * Pixel rendering is opt-in, scoped to things that are actually pixel art.
+ * It used to apply to every <img> on the page, which crushed anything else.
+ */
+canvas,
+[data-pixel-art] {
   image-rendering: pixelated;
   image-rendering: -moz-crisp-edges;
   image-rendering: crisp-edges;
 }
 
-/* Subtle CRT scanline overlay */
-.scanlines::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0) 0,
-    rgba(0, 0, 0, 0) 2px,
-    rgba(0, 0, 0, 0.18) 3px,
-    rgba(0, 0, 0, 0) 4px
-  );
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  z-index: 9999;
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+  border-radius: 1px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .scanlines::after { display: none; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
+::selection {
+  background: var(--signal);
+  color: oklch(0.99 0 0);
 }
 
-/* Pixel border helper — mobile-first chunky frame via box-shadows */
-.pixel-window {
-  background: var(--c-bg);
-  color: var(--c-text);
-  border: 2px solid var(--c-border);
-  box-shadow:
-    0 0 0 2px var(--c-bg-dark),
-    0 0 0 4px var(--c-primary-dark),
-    0 4px 0 4px rgba(0, 0, 0, 0.5);
-  padding: 14px 10px 12px;
-  position: relative;
-  margin: 10px 4px 8px;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.pixel-window__title {
-  font-family: var(--font-display);
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: var(--c-text);
-  background: var(--c-primary-dark);
-  padding: 4px 6px;
-  border: 2px solid var(--c-border);
-  position: absolute;
-  top: -12px;
-  left: 8px;
-  right: 44px;
+/* The system voice — mono, tracked, quiet. Used for captions and readouts. */
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  font-weight: 400;
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--ink-faint);
 }
 
-.pixel-window__close {
-  position: absolute;
-  top: -12px;
-  right: 6px;
-  width: 28px;
-  height: 28px;
-  background: var(--c-primary-dark);
-  border: 2px solid var(--c-border);
-  font-family: var(--font-display);
-  font-size: 14px;
-  color: var(--c-text);
-  display: grid;
-  place-items: center;
+/* A keycap: a readout of a physical key, not a pixel-game button. */
+.keycap {
+  display: inline-block;
+  padding: 3px 6px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
   line-height: 1;
+  color: var(--ink-muted);
 }
 
-.pixel-window__close:hover,
-.pixel-window__close:focus-visible {
-  background: var(--c-primary);
-  outline: none;
-}
-
-@media (min-width: 640px) {
-  .pixel-window {
-    border-width: 4px;
-    box-shadow:
-      0 0 0 4px var(--c-bg-dark),
-      0 0 0 8px var(--c-primary-dark),
-      0 8px 0 8px rgba(0, 0, 0, 0.5);
-    padding: 20px 22px;
-    margin: 18px 12px 16px;
-  }
-  .pixel-window__title {
-    font-size: 12px;
-    padding: 6px 10px;
-    border-width: 3px;
-    top: -18px;
-    left: 16px;
-    right: 64px;
-  }
-  .pixel-window__close {
-    top: -14px;
-    right: 12px;
-    border-width: 3px;
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 360px) {
-  .pixel-window {
-    padding: 12px 8px 10px;
-    margin: 8px 2px 6px;
-  }
-  .pixel-window__title { font-size: 8px; right: 40px; left: 6px; }
-}
-
+/* Room-switch control. Shared leaf, so its styles stay global — the existing pattern. */
 .view-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  min-height: 36px;
-  background: var(--c-primary-dark);
-  border: 2px solid var(--c-border);
-  box-shadow: 0 0 0 2px var(--c-bg-dark), 0 4px 0 2px rgba(0, 0, 0, 0.5);
-  font-family: var(--font-display);
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: var(--c-text);
+  gap: 8px;
+  padding: 9px 14px;
+  min-height: 40px;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--ink-muted);
   white-space: nowrap;
   cursor: pointer;
-  transition: background 80ms steps(2);
+  transition:
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
 }
 
-.view-toggle:hover,
-.view-toggle:focus-visible {
-  background: var(--c-primary);
-  outline: none;
+.view-toggle:hover {
+  color: var(--ink);
+  border-color: var(--ink-muted);
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
 }
 
 .view-toggle__icon {
-  font-size: 14px;
-  line-height: 1;
+  display: block;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
 }
 
 @media (max-width: 380px) {
-  .view-toggle__label { display: none; }
-  .view-toggle { padding: 8px; min-width: 36px; justify-content: center; }
-}
-
-@media (min-width: 640px) {
-  .view-toggle {
-    padding: 10px 14px;
-    font-size: 10px;
-    min-height: 40px;
+  .view-toggle__label {
+    display: none;
   }
-  .view-toggle__icon { font-size: 16px; }
-}
 
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(1.25); }
+  .view-toggle {
+    padding: 9px;
+    min-width: 40px;
+    justify-content: center;
+  }
 }
 
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
+
 ::-webkit-scrollbar-track {
-  background: var(--c-bg-dark);
+  background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: var(--c-primary);
-  border: 2px solid var(--c-bg-dark);
+  background: var(--rule-strong);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 10px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--c-secondary);
+  background: var(--ink-faint);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

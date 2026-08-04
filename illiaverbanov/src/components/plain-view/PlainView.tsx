@@ -1,3 +1,4 @@
+import { UI_COPY } from '../../data'
 import { Avatar } from '../shared/Avatar'
 import { ViewToggle } from '../shared/ViewToggle'
 import { PlainSection } from './PlainSection'
@@ -9,26 +10,26 @@ export function PlainView({ onSwitchView }: PlainViewProps) {
   const { hero, sections } = usePlainView()
 
   return (
-    <main className={styles.page}>
+    <main className={`paper ${styles.page}`}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <div className={styles.brand}>
             <span className={styles.brandName}>{hero.name}</span>
-            <span className={styles.brandTitle}>{hero.title}</span>
+            <span className={styles.brandCaption}>{UI_COPY.plain.caption}</span>
           </div>
           <ViewToggle target="game" onClick={onSwitchView} />
         </div>
       </header>
 
       <section className={styles.hero} aria-label="Profile">
-        <div className={styles.heroAvatar} aria-hidden="true">
+        <div className={styles.heroSprite} aria-hidden="true">
           <Avatar px={5} />
         </div>
         <div className={styles.heroText}>
+          <p className={styles.heroCaption}>{UI_COPY.plain.heroCaption}</p>
           <h1 className={styles.heroName}>{hero.name}</h1>
           <p className={styles.heroTitle}>{hero.title}</p>
           <p className={styles.heroLocation}>{hero.location}</p>
-          <p className={styles.heroSummary}>{hero.summary}</p>
         </div>
       </section>
 
@@ -41,7 +42,9 @@ export function PlainView({ onSwitchView }: PlainViewProps) {
       </div>
 
       <footer className={styles.footer}>
-        <span>{hero.name} · {hero.location}</span>
+        <span>
+          {hero.name} · {hero.location}
+        </span>
       </footer>
     </main>
   )

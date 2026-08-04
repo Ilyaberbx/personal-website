@@ -9,15 +9,15 @@ type Props = {
 
 export function DialogBox({ label, hint, variant = 'station' }: Props) {
   const isNpc = variant === 'npc'
-  const titleClassName = isNpc ? `${styles.title} ${styles.titleNpc}` : styles.title
+  const labelClassName = isNpc ? `${styles.label} ${styles.labelNpc}` : styles.label
 
   return (
     <div className={styles.dialog}>
-      <div className={titleClassName}>{label}</div>
-      <div className={styles.hint}>
-        <span className={styles.key}>{UI_COPY.dialog.interactKey}</span>
+      <p className={labelClassName}>{label}</p>
+      <p className={styles.hint}>
+        <kbd className={styles.key}>{UI_COPY.dialog.interactKey}</kbd>
         <span>{hint}</span>
-      </div>
+      </p>
     </div>
   )
 }

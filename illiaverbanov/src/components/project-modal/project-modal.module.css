@@ -1,75 +1,75 @@
-.head {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-.name {
-  font-family: var(--font-display);
-  font-size: 12px;
-  letter-spacing: 1px;
-  margin: 0;
-  color: var(--c-text);
-  word-break: break-word;
-}
-
+/* The lede line under the title — the one sentence that sells the work. */
 .tagline {
-  margin: 0;
-  font-size: 15px;
-  color: var(--c-primary);
+  font-size: var(--text-lg);
   line-height: 1.4;
-}
-
-@media (min-width: 640px) {
-  .name { font-size: 14px; }
-  .tagline { font-size: 16px; }
+  color: var(--ink);
+  margin: 0 0 14px;
+  max-width: 46ch;
+  text-wrap: balance;
 }
 
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 12px;
-  font-size: 14px;
-  color: var(--c-secondary);
-  margin-bottom: 10px;
+  align-items: baseline;
+  gap: 10px;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin: 0 0 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .metaLabel {
-  opacity: 0.7;
-  margin-right: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
+  text-transform: uppercase;
+  color: var(--ink-faint);
 }
 
 .stack {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 8px 0;
+  margin: 18px 0 0;
 }
 
+/* Hairline pills — a materials list, not filled chips. */
 .tag {
-  font-size: 12px;
-  padding: 3px 8px;
-  background: var(--c-primary-dark);
-  border: 1px solid var(--c-border);
-  color: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  padding: 5px 9px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  color: var(--ink-muted);
 }
 
 .link {
   display: inline-block;
-  margin-top: 6px;
-  font-size: 14px;
-  color: var(--c-primary);
+  margin-top: 20px;
+  font-size: var(--text-sm);
+  color: var(--signal);
   text-decoration: underline;
-  word-break: break-all;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--ink);
 }
 
 .empty {
-  color: var(--c-secondary);
+  color: var(--ink-faint);
   font-style: italic;
   margin: 0;
 }
 
 @media (min-width: 640px) {
-  .meta { font-size: 15px; }
+  .tagline {
+    font-size: var(--text-xl);
+  }
 }

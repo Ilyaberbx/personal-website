@@ -1,51 +1,66 @@
+/* Contact rows: a hairline list, not a stack of bordered plates. */
 .list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin: 10px 0;
+  margin: 20px 0;
 }
 
 .row {
   display: grid;
-  grid-template-columns: 28px 100px 1fr auto;
-  gap: 10px;
+  grid-template-columns: 24px 110px 1fr auto;
+  gap: 14px;
   align-items: center;
-  padding: 8px 12px;
-  background: var(--c-bg-dark);
-  border: 3px solid var(--c-primary-dark);
-  color: var(--c-text);
-  font-size: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--rule);
 }
 
 .row:hover {
-  border-color: var(--c-primary);
-  background: var(--c-bg);
-  color: var(--c-text);
+  color: var(--signal);
 }
 
 .icon {
-  font-size: 18px;
-  color: var(--c-primary);
+  font-size: var(--text-base);
+  color: var(--ink-faint);
   text-align: center;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.row:hover .icon {
+  color: var(--signal);
 }
 
 .label {
-  font-family: var(--font-display);
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: var(--c-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
+  color: var(--ink-faint);
 }
 
 .value {
-  color: var(--c-text);
   min-width: 0;
   overflow-wrap: anywhere;
-  word-break: break-word;
 }
 
 .chev {
-  color: var(--c-primary);
+  color: var(--ink-faint);
+  font-size: var(--text-2xs);
+  transition:
+    color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.row:hover .chev {
+  color: var(--signal);
+  transform: translateX(3px);
 }
 
 @media (min-width: 541px) {
@@ -59,21 +74,22 @@
 
 @media (max-width: 540px) {
   .row {
-    grid-template-columns: 24px 1fr auto;
-    gap: 8px;
-    padding: 8px 10px;
-    font-size: 16px;
+    grid-template-columns: 22px 1fr auto;
+    gap: 12px;
   }
-  .label { display: none; }
+
+  .label {
+    display: none;
+  }
 }
 
 .availability {
-  font-style: italic;
-  color: var(--c-border);
-  margin-top: 12px;
+  margin-top: 20px;
+  max-width: 60ch;
+  color: var(--ink-muted);
 }
 
 .availability strong {
-  color: var(--c-primary);
-  font-style: normal;
+  color: var(--ink);
+  font-weight: 700;
 }

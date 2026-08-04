@@ -7,7 +7,6 @@ export function usePlainView() {
       name: profile.name,
       title: profile.title,
       location: profile.location,
-      summary: profile.summary,
     },
     sections: SECTIONS,
   }

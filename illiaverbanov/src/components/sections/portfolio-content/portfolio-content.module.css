@@ -1,12 +1,16 @@
+/*
+ * Catalogue entries, not cards. Each work is separated by a rule and led by its
+ * name; the wing heading is a running head, never a side-striped chip.
+ */
 .intro {
-  margin: 0 0 12px;
+  margin: 0 0 28px;
+  max-width: 66ch;
 }
 
 .group {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 40px;
 }
 
 .group:last-child {
@@ -14,33 +18,31 @@
 }
 
 .groupLabel {
-  font-family: var(--font-display);
-  font-size: 12px;
-  letter-spacing: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  font-weight: 500;
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
-  color: var(--c-secondary);
-  margin: 0;
-  padding: 6px 10px;
-  background: var(--c-bg-dark);
-  border-left: 4px solid var(--c-primary);
-  align-self: flex-start;
+  color: var(--ink-faint);
+  margin: 0 0 4px;
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
 }
 
 .card {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 14px;
-  background: var(--c-bg-dark);
-  border: 2px solid var(--c-border);
-  box-shadow: 0 4px 0 0 rgba(0, 0, 0, 0.4);
+  padding: 26px 0;
+  border-top: 1px solid var(--rule);
   min-width: 0;
+}
+
+.card:last-child {
+  border-bottom: 1px solid var(--rule);
 }
 
 .head {
@@ -51,83 +53,113 @@
 }
 
 .name {
-  font-family: var(--font-display);
-  font-size: 14px;
-  letter-spacing: 1px;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   margin: 0;
-  color: var(--c-text);
-  word-break: break-word;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .tagline {
   margin: 0;
-  font-size: 16px;
-  color: var(--c-primary);
-  line-height: 1.4;
+  font-size: var(--text-base);
+  color: var(--signal);
+  line-height: 1.45;
+  max-width: 52ch;
 }
 
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 12px;
-  font-size: 14px;
-  color: var(--c-secondary);
+  align-items: baseline;
+  gap: 10px;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
 }
 
 .metaLabel {
-  opacity: 0.7;
-  margin-right: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-right: 2px;
 }
 
 .pitch {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--c-text);
+  max-width: 68ch;
+  line-height: 1.6;
+  color: var(--ink-muted);
 }
 
 .contributionsTitle {
-  font-family: var(--font-display);
-  font-size: 11px;
-  letter-spacing: 1px;
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
-  color: var(--c-secondary);
-  margin: 4px 0 0;
+  color: var(--ink-faint);
+  margin: 8px 0 0;
 }
 
 .contributions {
   margin: 0;
-  padding-left: 20px;
+  padding-left: 0;
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 15px;
-  line-height: 1.5;
+  gap: 8px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.contributions li {
+  position: relative;
+  padding-left: 20px;
+  max-width: 68ch;
+}
+
+.contributions li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 6px;
+  height: 1px;
+  background: var(--signal);
 }
 
 .stack {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-top: 4px;
 }
 
 .tag {
-  font-size: 12px;
-  padding: 3px 8px;
-  background: var(--c-primary-dark);
-  border: 1px solid var(--c-border);
-  color: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  padding: 5px 9px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  color: var(--ink-muted);
 }
 
 .link {
   align-self: flex-start;
-  font-size: 14px;
-  color: var(--c-primary);
+  margin-top: 4px;
+  font-size: var(--text-sm);
+  color: var(--signal);
   text-decoration: underline;
-  word-break: break-all;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease-out);
 }
 
-@media (min-width: 640px) {
-  .card { padding: 18px; }
-  .meta { font-size: 15px; }
+.link:hover {
+  color: var(--ink);
 }

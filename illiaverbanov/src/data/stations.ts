@@ -22,7 +22,7 @@ export const STATIONS = {
     sprite: 'tavern',
     label: 'The Tavern',
     hint: "Read the traveler's tale",
-    modalTitle: 'The Tavern — About',
+    modalTitle: 'About',
     Panel: AboutPanel,
   },
   skills: {
@@ -31,7 +31,7 @@ export const STATIONS = {
     sprite: 'armory',
     label: 'The Armory',
     hint: 'Inspect equipped skills',
-    modalTitle: 'The Armory — Skills',
+    modalTitle: 'Skills',
     Panel: SkillsPanel,
   },
   experience: {
@@ -40,7 +40,7 @@ export const STATIONS = {
     sprite: 'quest-board',
     label: 'Quest Board',
     hint: 'Review completed quests',
-    modalTitle: 'Quest Board — Experience',
+    modalTitle: 'Experience',
     Panel: ExperiencePanel,
   },
   trophies: {
@@ -49,7 +49,7 @@ export const STATIONS = {
     sprite: 'trophy-hall',
     label: 'Trophy Hall',
     hint: 'Admire the trophies',
-    modalTitle: 'Trophy Hall — Achievements',
+    modalTitle: 'Achievements',
     Panel: TrophiesPanel,
   },
   contact: {
@@ -58,7 +58,7 @@ export const STATIONS = {
     sprite: 'mailbox',
     label: 'The Mailbox',
     hint: 'Send a raven',
-    modalTitle: 'The Mailbox — Contact',
+    modalTitle: 'Contact',
     Panel: ContactPanel,
   },
 } as const satisfies Record<string, StationEntry>

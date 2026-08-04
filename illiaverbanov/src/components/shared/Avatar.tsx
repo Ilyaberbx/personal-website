@@ -1,7 +1,7 @@
+import { PAL, SHADE } from '../../game/palette'
 import { PixelArt } from './PixelArt'
 
 const AVATAR_PX = 6
-const AVATAR_DROP_SHADOW = '6px 6px 0 rgba(0,0,0,0.55)'
 
 const AVATAR_GRID = [
   '................',
@@ -22,29 +22,24 @@ const AVATAR_GRID = [
   '.....KK..KK.....',
 ] as const
 
+/* Sprite colours come from the locked game palette — this is artwork, not chrome. */
 const AVATAR_COLORS = {
   '.': 'transparent',
-  B: 'var(--c-bg)',
-  S: 'var(--c-text)',
-  X: 'var(--c-border)',
-  H: 'var(--c-bg-dark)',
-  P: 'var(--c-primary)',
-  D: 'var(--c-primary-dark)',
-  C: 'var(--c-secondary)',
-  K: '#0e0a1d',
+  B: PAL.bg,
+  S: PAL.text,
+  X: PAL.border,
+  H: SHADE.bgDark,
+  P: PAL.primary,
+  D: SHADE.primaryDark,
+  C: PAL.secondary,
+  K: SHADE.ink,
 } as const
 
 type Props = {
   px?: number
 }
 
+/* Lighting is the room's job — each surface casts its own shadow on the sprite. */
 export function Avatar({ px = AVATAR_PX }: Props = {}) {
-  return (
-    <PixelArt
-      grid={AVATAR_GRID}
-      colors={AVATAR_COLORS}
-      px={px}
-      dropShadow={AVATAR_DROP_SHADOW}
-    />
-  )
+  return <PixelArt grid={AVATAR_GRID} colors={AVATAR_COLORS} px={px} />
 }

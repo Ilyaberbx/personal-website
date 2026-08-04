@@ -1,93 +1,139 @@
-.list { display: flex; flex-direction: column; gap: 8px; }
-
-.quest {
-  background: rgba(22, 19, 42, 0.55);
-  border: 3px solid var(--c-primary-dark);
+/* A career listing: rules between entries, no boxes, no chunky borders. */
+.list {
+  display: flex;
+  flex-direction: column;
 }
 
-.questOpen { border-color: var(--c-primary); }
+.quest {
+  border-top: 1px solid var(--rule);
+}
+
+.quest:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.questOpen {
+  border-top-color: var(--rule-strong);
+}
 
 .header {
   width: 100%;
   display: grid;
   grid-template-columns: auto 1fr auto;
   grid-template-areas:
-    "chev role period"
-    "chev co   co";
-  gap: 2px 10px;
-  padding: 8px 10px;
+    'chev role period'
+    'chev co   co';
+  gap: 2px 14px;
+  padding: 16px 0;
   text-align: left;
-  color: var(--c-text);
-  align-items: center;
+  color: var(--ink);
+  align-items: baseline;
+  transition: color var(--dur) var(--ease-out);
 }
 
-.chev { grid-area: chev; color: var(--c-primary); font-size: 14px; }
+.header:hover .role {
+  color: var(--signal);
+}
+
+.chev {
+  grid-area: chev;
+  align-self: center;
+  color: var(--ink-faint);
+  font-size: var(--text-2xs);
+  line-height: 1;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.questOpen .chev {
+  color: var(--signal);
+}
 
 .role {
   grid-area: role;
-  font-family: var(--font-display);
-  font-size: 11px;
-  letter-spacing: 1px;
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   min-width: 0;
   overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease-out);
 }
 
 .co {
   grid-area: co;
-  color: var(--c-secondary);
-  font-size: 17px;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 540px) {
-  .role { font-size: 10px; }
-  .co { font-size: 16px; }
-}
-
 .period {
   grid-area: period;
-  font-family: var(--font-display);
-  font-size: 9px;
-  color: var(--c-secondary);
-  letter-spacing: 1px;
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
+  text-transform: uppercase;
+  color: var(--ink-faint);
   text-align: right;
+  white-space: nowrap;
 }
 
 @media (max-width: 540px) {
   .header {
     grid-template-columns: auto 1fr;
     grid-template-areas:
-      "chev role"
-      "chev co"
-      "chev period";
+      'chev role'
+      'chev co'
+      'chev period';
+    gap: 3px 12px;
   }
-  .period { text-align: left; }
+
+  .period {
+    text-align: left;
+    margin-top: 4px;
+  }
 }
 
 .body {
-  padding: 4px 14px 14px 14px;
-  border-top: 2px dashed var(--c-primary-dark);
+  padding: 0 0 20px 26px;
+  animation: unfold var(--dur) var(--ease-out) both;
+}
+
+@keyframes unfold {
+  from {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .summary {
-  color: var(--c-border);
-  margin: 8px 0 6px;
+  color: var(--ink);
+  margin: 0 0 12px;
+  max-width: 66ch;
 }
 
 .stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: 14px;
 }
 
 .tag {
-  font-family: var(--font-display);
-  font-size: 8px;
-  letter-spacing: 1px;
-  padding: 4px 6px;
-  background: var(--c-bg-dark);
-  border: 2px solid var(--c-secondary);
-  color: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.04em;
+  padding: 5px 9px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  color: var(--ink-muted);
+}
+
+@media (max-width: 540px) {
+  .body {
+    padding-left: 0;
+  }
 }

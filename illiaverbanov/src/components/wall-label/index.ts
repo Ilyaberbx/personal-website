@@ -1,0 +1,1 @@
+export { WallLabel } from './WallLabel'
