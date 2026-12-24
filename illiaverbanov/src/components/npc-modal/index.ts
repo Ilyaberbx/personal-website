@@ -1,1 +1,0 @@
-export { NpcModal } from './NpcModal'

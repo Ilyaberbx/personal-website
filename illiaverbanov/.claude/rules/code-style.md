@@ -69,5 +69,3 @@ Prefer `unknown` + a type guard or a schema parse over `any`. Avoid `as` casts f
 ## Scope
 
 Trivial single-predicate conditions stay inline (`if (isLoading)`, `if (!error)`). `switch` and `match` chains are out of scope for rules 1 and 2.
-
-The canvas/game code under `src/game/` follows the same rules — guard clauses, explaining variables, no `any` — but the 200-line component cap (rule 4) is React-only and does not apply there.

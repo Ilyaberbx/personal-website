@@ -1,29 +1,15 @@
-import type { Education, Language, Profile } from './types'
-
-export const profile: Profile = {
+export const profile = {
   name: 'Illia Verbanov',
-  title: 'Fullstack Web3 / Blockchain Engineer',
+  monogram: 'IV',
+  headline: 'Software engineer in Web3, AI and payments. Full stack at Decentra, founder of Invaders.',
   location: 'Burgas, Bulgaria',
+  tenure: 'Working since 2021',
   email: 'ilyaberbx@gmail.com',
-  phone: '+380 99 454 0187',
-  links: {
-    linkedin: 'https://www.linkedin.com/in/illia-verbanov-807027249/',
-    telegram: 'https://t.me/enjoyea',
-    github: 'https://github.com/ilyaberbx',
-  },
-  summary:
-    "Blockchain / .NET developer with hands-on backend and smart-contract experience. Nearly a year in .NET (ASP.NET, C#, PostgreSQL, Redis, Azure, CI/CD) and almost two years in blockchain. Strong skills in API design, auth, and scalable architecture. Earlier 4 years in Unity (C#, multiplayer, LiveOps, 10M+ downloads) provided a solid software-engineering foundation, now applied to backend and Web3 work.",
-  level: 7,
-  xpYears: 4,
+  cvHref: '/illia-verbanov-cv.pdf',
+  cvFileName: 'Illia Verbanov CV.pdf',
+  linkedin: 'https://www.linkedin.com/in/illia-verbanov-807027249/',
+  github: 'https://github.com/Ilyaberbx',
 }
 
-export const languages: Language[] = [
-  { name: 'Ukrainian', level: 'Native' },
-  { name: 'English', level: 'B2' },
-]
-
-export const education: Education = {
-  school: 'Odessa Polytechnic National University',
-  degree: "Bachelor's, Software Engineering",
-  period: '2022 – 2026',
-}
+export const stack =
+  'TypeScript, Go, C#, Rust, Solidity. React, Next.js, React Native, Node.js, Nest.js, .NET. PostgreSQL, Redis, ClickHouse, AWS, Azure.'

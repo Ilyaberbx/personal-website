@@ -28,5 +28,4 @@ See `folder-structure.md` for the casing and folder rules.
 
 ## Carve-outs
 
-- **`src/game/` is exempt.** The canvas engine is imperative game code, not React. Module-level functions and shared mutable state are fine there.
 - **`src/hooks/`** holds cross-feature hooks (e.g. `use-game-state.ts`). Feature-local hooks (`use-station-modal.ts`) belong colocated with their component, not in `src/hooks/`.

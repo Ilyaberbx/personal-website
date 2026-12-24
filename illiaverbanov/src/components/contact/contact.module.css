@@ -1,0 +1,20 @@
+/* The dark field swaps the two roles, so shared buttons and links invert without overrides. */
+.contact {
+  --ink: var(--paper-base);
+  --paper: var(--ink-base);
+  --hover: var(--paper-rose);
+  position: relative;
+  margin-top: clamp(5rem, 10vw, 8rem);
+  padding: clamp(4rem, 9vw, 7rem) 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+}
+.rosette { position: absolute; top: -40%; right: -8%; height: 180%; opacity: 0.5; }
+.body { position: relative; }
+.body h2 { margin-bottom: 2rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; margin-top: 2.4rem; }
+
+@media (max-width: 800px) {
+  .rosette { right: -75%; opacity: 0.28; }
+}

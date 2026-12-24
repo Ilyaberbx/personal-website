@@ -1,0 +1,35 @@
+.note {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: calc(100svh - 2rem);
+  margin: 1rem;
+  padding: clamp(1.6rem, 3.2vw, 2.8rem);
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -9px;
+  background: linear-gradient(100deg, var(--paper) 30%, var(--paper-rose) 72%, var(--paper));
+}
+.note > * { position: relative; }
+.note > .wave { position: absolute; inset: auto 0 0; width: 100%; height: 38%; opacity: 0.38; }
+.note > .rosette { position: absolute; top: 50%; right: -5vw; width: min(96vh, 66vw); transform: translateY(-50%); }
+.irisTeal { stop-color: var(--iris-teal); }
+.irisViolet { stop-color: var(--iris-violet); }
+.irisRose { stop-color: var(--iris-rose); }
+
+.nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.5rem; font-weight: 600; }
+.nav a { padding: 0.45rem 0.8rem; border: 1px solid var(--ink); background: var(--paper); text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+.monogram { margin-right: auto; font-size: 1.9rem; }
+
+.title { align-self: center; max-width: 44rem; padding: 2rem 0; }
+.title h1 { font-size: clamp(3.2rem, 8.6vw, 6rem); font-weight: 800; letter-spacing: -0.03em; }
+.title p { max-width: 31rem; margin: 1.4rem 0 1.8rem; font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 500; line-height: 1.45; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1rem; font-weight: 600; }
+
+@media (max-width: 800px) {
+  .note > .rosette { top: 30%; right: -62vw; width: 135vw; opacity: 0.55; }
+  .title { align-self: end; }
+  .monogram { width: 100%; }
+}

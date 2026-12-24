@@ -1,0 +1,7 @@
+.product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+.lead { margin: 1.2rem 0 1.8rem; font-size: 1.15rem; }
+.plate { display: block; width: 100%; height: auto; padding: 0.5rem; border: 2px solid var(--ink); background: var(--paper-rose); }
+
+@media (max-width: 800px) {
+  .product { grid-template-columns: 1fr; }
+}

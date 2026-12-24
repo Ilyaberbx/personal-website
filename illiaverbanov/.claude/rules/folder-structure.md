@@ -58,5 +58,4 @@ A component starts inside its feature folder. Move it to `shared/` the day a sec
 
 ## Carve-outs
 
-- `src/game/` is exempt — imperative game code, files flat (or one level deep via `src/game/<group>/`).
 - `src/data/`, `src/lib/`, `src/hooks/` are flat kebab.

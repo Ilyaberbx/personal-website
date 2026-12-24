@@ -1,0 +1,31 @@
+.list { display: grid; gap: 1.1rem; margin-top: 3rem; padding: 0; list-style: none; }
+.bill {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 24rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.4rem, 3vw, 2.6rem);
+  overflow: hidden;
+  border: 2px solid;
+  outline: 1px solid;
+  outline-offset: -7px;
+  color: var(--bill-ink);
+  background: var(--bill-paper);
+}
+.violet { --bill-ink: var(--violet-ink); --bill-paper: var(--violet-paper); }
+.teal { --bill-ink: var(--teal-ink); --bill-paper: var(--teal-paper); }
+.rose { --bill-ink: var(--rose-ink); --bill-paper: var(--rose-paper); }
+.green { --bill-ink: var(--green-ink); --bill-paper: var(--green-paper); }
+.bill:nth-child(2) { width: 92%; }
+.bill:nth-child(3) { width: 84%; }
+.bill:nth-child(4) { width: 76%; }
+.rosette { position: absolute; top: -55%; right: 18%; height: 210%; opacity: 0.55; }
+.metric { position: relative; font-size: clamp(3.4rem, 10vw, 8rem); font-weight: 800; letter-spacing: -0.04em; }
+.bill p { position: relative; padding: 0.5rem 0.7rem; background: var(--bill-paper); font-weight: 600; }
+
+@media (max-width: 800px) {
+  .bill:nth-child(n) { grid-template-columns: 1fr; width: 100%; }
+  .rosette { right: -20%; opacity: 0.35; }
+}

@@ -1,1 +1,0 @@
-export { TrophiesPanel } from './TrophiesPanel'
